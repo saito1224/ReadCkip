@@ -1,1 +1,25 @@
-test
+testGit初回設定・GitHub反映手順
+
+git config --global user.name "自分の名前"          # Gitに使用者名を登録する
+git config --global user.email "自分のメール"       # Gitにメールアドレスを登録する
+git config --global --list                         # Gitの設定内容を確認する
+
+git init                                           # 現在のフォルダをGit管理対象にする
+git status                                         # 現在のGitの状態を確認する
+git add .                                          # 変更したファイルをコミット対象に追加する
+git commit -m "first commit"                       # 変更内容をコミットとして保存する
+
+git branch                                         # 現在のブランチ名を確認する
+git remote -v                                      # GitHubの接続先が登録されているか確認する
+git remote add origin GitHubリポジトリURL           # GitHubのリポジトリを接続先として登録する
+git push -u origin main                            # 初回のみmainブランチをGitHubへ送信し、追跡設定する
+
+git add .                                          # 2回目以降、変更ファイルを追加する
+git commit -m "変更内容"                            # 2回目以降、変更内容を保存する
+git push                                           # 2回目以降、GitHubへ反映する
+
+補足
+
+git pull                                           # GitHub側の変更をローカルに取り込む
+git checkout -b ブランチ名                          # 新しい作業用ブランチを作成して移動する
+git checkout main                                  # mainブランチに戻る
